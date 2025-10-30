@@ -1,43 +1,83 @@
 #include "buffer.h"
+#include <QDebug>
 
 Buffer::Buffer(int id, int capacity, QObject *parent)
-    : QObject(parent), m_id(id), m_capacity(capacity) {}
-
-bool Buffer::isFull() const {
-    QMutexLocker locker(&m_mutex);
-    return m_components.size() >= m_capacity;
+    : QObject(parent), m_id(id), m_capacity(capacity),
+    m_freeSlots(capacity), m_usedSlots(0)
+{
 }
 
-bool Buffer::isEmpty() const {
+Buffer::~Buffer()
+{
     QMutexLocker locker(&m_mutex);
-    return m_components.isEmpty();
+    qDeleteAll(m_queue);
+    m_queue.clear();
 }
 
-bool Buffer::addComponent(Component *component) {
-    QMutexLocker locker(&m_mutex);
-    if (m_components.size() >= m_capacity) {
-        return false; // Buffer lleno
+bool Buffer::addComponent(Component *component, int timeoutMs)
+{
+    if (!component) return false;
+
+    // Intentar adquirir un slot libre con timeout
+    if (!m_freeSlots.tryAcquire(1, timeoutMs)) {
+        return false;
     }
-    m_components.enqueue(component);
-    emit countChanged(m_id, m_components.size()); // Emitir señal
+
+    {
+        QMutexLocker locker(&m_mutex);
+        m_queue.enqueue(component);
+    }
+
+    m_usedSlots.release();
+
+    emit countChanged(m_id, count());
+    emit componentAdded(m_id);
+
     return true;
 }
 
-Component* Buffer::removeComponent() {
-    QMutexLocker locker(&m_mutex);
-    if (m_components.isEmpty()) {
-        return nullptr; // Buffer vacío
+Component *Buffer::getComponent(int timeoutMs)
+{
+    // Intentar adquirir un slot usado con timeout
+    if (!m_usedSlots.tryAcquire(1, timeoutMs)) {
+        return nullptr;
     }
-    Component* component = m_components.dequeue();
-    emit countChanged(m_id, m_components.size()); // Emitir señal
+
+    Component *component = nullptr;
+    {
+        QMutexLocker locker(&m_mutex);
+        if (!m_queue.isEmpty()) {
+            component = m_queue.dequeue();
+        }
+    }
+
+    m_freeSlots.release();
+
+    emit countChanged(m_id, count());
+    emit componentRemoved(m_id);
+
     return component;
 }
 
-int Buffer::count() const {
+int Buffer::count() const
+{
     QMutexLocker locker(&m_mutex);
-    return m_components.size();
+    return m_queue.size();
 }
 
-int Buffer::capacity() const {
-    return m_capacity;
+bool Buffer::isEmpty() const
+{
+    return count() == 0;
+}
+
+bool Buffer::isFull() const
+{
+    return count() >= m_capacity;
+}
+
+void Buffer::forceRelease()
+{
+    // Liberar cualquier thread bloqueado
+    m_freeSlots.release(m_capacity);
+    m_usedSlots.release(m_capacity);
 }

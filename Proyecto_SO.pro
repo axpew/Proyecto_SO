@@ -9,19 +9,43 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    animationmanager.cpp \
+    animationscene.cpp \
     buffer.cpp \
     component.cpp \
+    datapersistence.cpp \
+    generalcleanthread.cpp \
+    generallogsthread.cpp \
+    generalstatsthread.cpp \
+    logger.cpp \
     main.cpp \
     mainwindow.cpp \
+    pipemanager.cpp \
     product.cpp \
-    station.cpp
+    productioncontroller.cpp \
+    producttracker.cpp \
+    productwidget.cpp \
+    station.cpp \
+    threadmanager.cpp
 
 HEADERS += \
+    animationmanager.h \
+    animationscene.h \
     buffer.h \
     component.h \
+    datapersistence.h \
+    generalcleanthread.h \
+    generallogsthread.h \
+    generalstatsthread.h \
+    logger.h \
     mainwindow.h \
+    pipemanager.h \
     product.h \
-    station.h
+    productioncontroller.h \
+    producttracker.h \
+    productwidget.h \
+    station.h \
+    threadmanager.h
 
 FORMS += \
     mainwindow.ui

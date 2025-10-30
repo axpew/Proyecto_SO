@@ -1,34 +1,41 @@
 #ifndef BUFFER_H
 #define BUFFER_H
 
-#include "component.h"
+#include <QObject>
+#include <QSemaphore>
+#include <QMutex>
 #include <QQueue>
-#include <QObject> // Necesario para signals/slots
-#include <QMutex>  // Para proteger el acceso concurrente
+#include "component.h"
 
 class Buffer : public QObject {
     Q_OBJECT
 
 public:
-    Buffer(int id, int capacity, QObject *parent = nullptr);
+    explicit Buffer(int id, int capacity, QObject *parent = nullptr);
+    ~Buffer();
 
-    bool isFull() const;
-    bool isEmpty() const;
+    bool addComponent(Component *component, int timeoutMs = 5000);
+    Component *getComponent(int timeoutMs = 5000);
+    void forceRelease();  // AGREGAR ESTA LÍNEA
 
-    bool addComponent(Component *component);
-    Component* removeComponent();
+    int id() const { return m_id; }
+    int capacity() const { return m_capacity; }
     int count() const;
-    int capacity() const;
+    bool isEmpty() const;
+    bool isFull() const;
 
 signals:
-    // Señal que se emite cada vez que el número de componentes cambia
-    void countChanged(int bufferId, int newCount);
+    void countChanged(int id, int newCount);
+    void componentAdded(int id);
+    void componentRemoved(int id);
 
 private:
     int m_id;
     int m_capacity;
-    QQueue<Component*> m_components;
-    mutable QMutex m_mutex; // Mutex para proteger la cola
+    QQueue<Component*> m_queue;
+    QSemaphore m_freeSlots;
+    QSemaphore m_usedSlots;
+    mutable QMutex m_mutex;
 };
 
 #endif // BUFFER_H

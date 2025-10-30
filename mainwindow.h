@@ -2,9 +2,16 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "station.h"
-#include "buffer.h"
-#include "product.h"
+#include <QTimer>
+#include "productioncontroller.h"
+#include "animationmanager.h"
+#include "animationscene.h"
+#include "threadmanager.h"
+#include "producttracker.h"
+#include "logger.h"
+#include "generalcleanthread.h"
+#include "generallogsthread.h"
+#include "generalstatsthread.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -19,24 +26,47 @@ public:
     ~MainWindow();
 
 private slots:
-    // Slots para los botones de la UI
     void on_startButton_clicked();
     void on_stopButton_clicked();
+    void on_pauseButton_clicked();
+    void on_addProductButton_clicked();
+    void on_saveStateButton_clicked();
+    void on_loadStateButton_clicked();
 
-    // Slots para recibir señales del backend
     void updateStationStatus(int stationId, const QString &status, int progress);
     void updateBufferCount(int bufferId, int newCount);
     void appendLogMessage(const QString &message);
+    void onProductProcessed(int stationId);
+    void onStatsUpdated(const SystemStats &stats);
+    void onThreadStatusChanged(const QString& threadName, const QString& status);
+    void produceProducts();
+    void updateThreadList();
 
 private:
     void setupSimulation();
     void cleanupSimulation();
+    void setupUI();
+    void loadState();
+    void saveState();
+    void setupAnimationArea();
 
     Ui::MainWindow *ui;
 
-    // Punteros a todos los objetos de la simulación
-    QList<Station*> m_stations;
-    QList<Buffer*> m_buffers;
-    QList<Product*> m_productPrototypes;
+    ProductionController *m_controller = nullptr;
+    AnimationManager *m_animationManager = nullptr;
+    ThreadManager *m_threadManager = nullptr;
+    ProductTracker *m_productTracker = nullptr;
+
+    GeneralCleanThread *m_cleanThread = nullptr;
+    GeneralLogsThread *m_logsThread = nullptr;
+    GeneralStatsThread *m_statsThread = nullptr;
+
+    QTimer *m_productionTimer = nullptr;
+    QTimer *m_threadMonitorTimer = nullptr;
+
+    QList<Product*> m_products;
+    int m_productCounter = 0;
+    bool m_isPaused = false;
 };
+
 #endif // MAINWINDOW_H

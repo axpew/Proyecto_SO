@@ -52,23 +52,69 @@ OBJECTS_DIR   = ./
 
 ####### Files
 
-SOURCES       = ../../buffer.cpp \
+SOURCES       = ../../animationmanager.cpp \
+		../../animationscene.cpp \
+		../../buffer.cpp \
 		../../component.cpp \
+		../../datapersistence.cpp \
+		../../generalcleanthread.cpp \
+		../../generallogsthread.cpp \
+		../../generalstatsthread.cpp \
+		../../logger.cpp \
 		../../main.cpp \
 		../../mainwindow.cpp \
+		../../pipemanager.cpp \
 		../../product.cpp \
-		../../station.cpp moc_buffer.cpp \
+		../../productioncontroller.cpp \
+		../../producttracker.cpp \
+		../../productwidget.cpp \
+		../../station.cpp \
+		../../threadmanager.cpp moc_animationmanager.cpp \
+		moc_animationscene.cpp \
+		moc_buffer.cpp \
+		moc_generalcleanthread.cpp \
+		moc_generallogsthread.cpp \
+		moc_generalstatsthread.cpp \
+		moc_logger.cpp \
 		moc_mainwindow.cpp \
-		moc_station.cpp
-OBJECTS       = buffer.o \
+		moc_pipemanager.cpp \
+		moc_productioncontroller.cpp \
+		moc_producttracker.cpp \
+		moc_productwidget.cpp \
+		moc_station.cpp \
+		moc_threadmanager.cpp
+OBJECTS       = animationmanager.o \
+		animationscene.o \
+		buffer.o \
 		component.o \
+		datapersistence.o \
+		generalcleanthread.o \
+		generallogsthread.o \
+		generalstatsthread.o \
+		logger.o \
 		main.o \
 		mainwindow.o \
+		pipemanager.o \
 		product.o \
+		productioncontroller.o \
+		producttracker.o \
+		productwidget.o \
 		station.o \
+		threadmanager.o \
+		moc_animationmanager.o \
+		moc_animationscene.o \
 		moc_buffer.o \
+		moc_generalcleanthread.o \
+		moc_generallogsthread.o \
+		moc_generalstatsthread.o \
+		moc_logger.o \
 		moc_mainwindow.o \
-		moc_station.o
+		moc_pipemanager.o \
+		moc_productioncontroller.o \
+		moc_producttracker.o \
+		moc_productwidget.o \
+		moc_station.o \
+		moc_threadmanager.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/unix.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/linux.conf \
@@ -125,6 +171,7 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		../../.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -145,16 +192,40 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exceptions.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/yacc.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/lex.prf \
-		../../../../Proyecto_SO.pro ../../buffer.h \
+		../../../../Proyecto_SO.pro ../../animationmanager.h \
+		../../animationscene.h \
+		../../buffer.h \
 		../../component.h \
+		../../datapersistence.h \
+		../../generalcleanthread.h \
+		../../generallogsthread.h \
+		../../generalstatsthread.h \
+		../../logger.h \
 		../../mainwindow.h \
+		../../pipemanager.h \
 		../../product.h \
-		../../station.h ../../buffer.cpp \
+		../../productioncontroller.h \
+		../../producttracker.h \
+		../../productwidget.h \
+		../../station.h \
+		../../threadmanager.h ../../animationmanager.cpp \
+		../../animationscene.cpp \
+		../../buffer.cpp \
 		../../component.cpp \
+		../../datapersistence.cpp \
+		../../generalcleanthread.cpp \
+		../../generallogsthread.cpp \
+		../../generalstatsthread.cpp \
+		../../logger.cpp \
 		../../main.cpp \
 		../../mainwindow.cpp \
+		../../pipemanager.cpp \
 		../../product.cpp \
-		../../station.cpp
+		../../productioncontroller.cpp \
+		../../producttracker.cpp \
+		../../productwidget.cpp \
+		../../station.cpp \
+		../../threadmanager.cpp
 QMAKE_TARGET  = Proyecto_SO
 DESTDIR       = 
 TARGET        = Proyecto_SO
@@ -222,6 +293,7 @@ Makefile: ../../Proyecto_SO.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clan
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -300,6 +372,7 @@ Makefile: ../../Proyecto_SO.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clan
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang/qmake.conf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf:
@@ -336,8 +409,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../buffer.h ../../component.h ../../mainwindow.h ../../product.h ../../station.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../buffer.cpp ../../component.cpp ../../main.cpp ../../mainwindow.cpp ../../product.cpp ../../station.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../animationmanager.h ../../animationscene.h ../../buffer.h ../../component.h ../../datapersistence.h ../../generalcleanthread.h ../../generallogsthread.h ../../generalstatsthread.h ../../logger.h ../../mainwindow.h ../../pipemanager.h ../../product.h ../../productioncontroller.h ../../producttracker.h ../../productwidget.h ../../station.h ../../threadmanager.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../animationmanager.cpp ../../animationscene.cpp ../../buffer.cpp ../../component.cpp ../../datapersistence.cpp ../../generalcleanthread.cpp ../../generallogsthread.cpp ../../generalstatsthread.cpp ../../logger.cpp ../../main.cpp ../../mainwindow.cpp ../../pipemanager.cpp ../../product.cpp ../../productioncontroller.cpp ../../producttracker.cpp ../../productwidget.cpp ../../station.cpp ../../threadmanager.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../mainwindow.ui $(DISTDIR)/
 
 
@@ -370,23 +443,96 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	clang++ -pipe -g -std=gnu++1z -Wall -Wextra -dM -E -o moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_buffer.cpp moc_mainwindow.cpp moc_station.cpp
+compiler_moc_header_make_all: moc_animationmanager.cpp moc_animationscene.cpp moc_buffer.cpp moc_generalcleanthread.cpp moc_generallogsthread.cpp moc_generalstatsthread.cpp moc_logger.cpp moc_mainwindow.cpp moc_pipemanager.cpp moc_productioncontroller.cpp moc_producttracker.cpp moc_productwidget.cpp moc_station.cpp moc_threadmanager.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_buffer.cpp moc_mainwindow.cpp moc_station.cpp
+	-$(DEL_FILE) moc_animationmanager.cpp moc_animationscene.cpp moc_buffer.cpp moc_generalcleanthread.cpp moc_generallogsthread.cpp moc_generalstatsthread.cpp moc_logger.cpp moc_mainwindow.cpp moc_pipemanager.cpp moc_productioncontroller.cpp moc_producttracker.cpp moc_productwidget.cpp moc_station.cpp moc_threadmanager.cpp
+moc_animationmanager.cpp: ../../animationmanager.h \
+		../../animationscene.h \
+		../../product.h \
+		../../component.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../animationmanager.h -o moc_animationmanager.cpp
+
+moc_animationscene.cpp: ../../animationscene.h \
+		../../product.h \
+		../../component.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../animationscene.h -o moc_animationscene.cpp
+
 moc_buffer.cpp: ../../buffer.h \
 		../../component.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../buffer.h -o moc_buffer.cpp
 
+moc_generalcleanthread.cpp: ../../generalcleanthread.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../generalcleanthread.h -o moc_generalcleanthread.cpp
+
+moc_generallogsthread.cpp: ../../generallogsthread.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../generallogsthread.h -o moc_generallogsthread.cpp
+
+moc_generalstatsthread.cpp: ../../generalstatsthread.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../generalstatsthread.h -o moc_generalstatsthread.cpp
+
+moc_logger.cpp: ../../logger.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../logger.h -o moc_logger.cpp
+
 moc_mainwindow.cpp: ../../mainwindow.h \
+		../../productioncontroller.h \
 		../../station.h \
 		../../buffer.h \
 		../../component.h \
 		../../product.h \
+		../../pipemanager.h \
+		../../animationmanager.h \
+		../../animationscene.h \
+		../../threadmanager.h \
+		../../logger.h \
+		../../generalcleanthread.h \
+		../../generallogsthread.h \
+		../../generalstatsthread.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../mainwindow.h -o moc_mainwindow.cpp
+
+moc_pipemanager.cpp: ../../pipemanager.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../pipemanager.h -o moc_pipemanager.cpp
+
+moc_productioncontroller.cpp: ../../productioncontroller.h \
+		../../station.h \
+		../../buffer.h \
+		../../component.h \
+		../../product.h \
+		../../pipemanager.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../productioncontroller.h -o moc_productioncontroller.cpp
+
+moc_producttracker.cpp: ../../producttracker.h \
+		../../product.h \
+		../../component.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../producttracker.h -o moc_producttracker.cpp
+
+moc_productwidget.cpp: ../../productwidget.h \
+		../../product.h \
+		../../component.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../productwidget.h -o moc_productwidget.cpp
 
 moc_station.cpp: ../../station.h \
 		../../buffer.h \
@@ -395,6 +541,11 @@ moc_station.cpp: ../../station.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../station.h -o moc_station.cpp
+
+moc_threadmanager.cpp: ../../threadmanager.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/alpor/Descargas/Proyecto_SO/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-clang -I/home/alpor/Descargas/Proyecto_SO -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../threadmanager.h -o moc_threadmanager.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -417,6 +568,18 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_ui
 
 ####### Compile
 
+animationmanager.o: ../../animationmanager.cpp ../../animationmanager.h \
+		../../animationscene.h \
+		../../product.h \
+		../../component.h \
+		../../logger.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o animationmanager.o ../../animationmanager.cpp
+
+animationscene.o: ../../animationscene.cpp ../../animationscene.h \
+		../../product.h \
+		../../component.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o animationscene.o ../../animationscene.cpp
+
 buffer.o: ../../buffer.cpp ../../buffer.h \
 		../../component.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o buffer.o ../../buffer.cpp
@@ -424,23 +587,79 @@ buffer.o: ../../buffer.cpp ../../buffer.h \
 component.o: ../../component.cpp ../../component.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o component.o ../../component.cpp
 
-main.o: ../../main.cpp ../../mainwindow.h \
-		../../station.h \
-		../../buffer.h \
-		../../component.h \
-		../../product.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
+datapersistence.o: ../../datapersistence.cpp ../../datapersistence.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o datapersistence.o ../../datapersistence.cpp
 
-mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
+generalcleanthread.o: ../../generalcleanthread.cpp ../../generalcleanthread.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o generalcleanthread.o ../../generalcleanthread.cpp
+
+generallogsthread.o: ../../generallogsthread.cpp ../../generallogsthread.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o generallogsthread.o ../../generallogsthread.cpp
+
+generalstatsthread.o: ../../generalstatsthread.cpp ../../generalstatsthread.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o generalstatsthread.o ../../generalstatsthread.cpp
+
+logger.o: ../../logger.cpp ../../logger.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o logger.o ../../logger.cpp
+
+main.o: ../../main.cpp ../../mainwindow.h \
+		../../productioncontroller.h \
 		../../station.h \
 		../../buffer.h \
 		../../component.h \
 		../../product.h \
-		ui_mainwindow.h
+		../../pipemanager.h \
+		../../animationmanager.h \
+		../../animationscene.h \
+		../../threadmanager.h \
+		../../logger.h \
+		../../generalcleanthread.h \
+		../../generallogsthread.h \
+		../../generalstatsthread.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
+
+mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
+		../../productioncontroller.h \
+		../../station.h \
+		../../buffer.h \
+		../../component.h \
+		../../product.h \
+		../../pipemanager.h \
+		../../animationmanager.h \
+		../../animationscene.h \
+		../../threadmanager.h \
+		../../logger.h \
+		../../generalcleanthread.h \
+		../../generallogsthread.h \
+		../../generalstatsthread.h \
+		ui_mainwindow.h \
+		../../datapersistence.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../../mainwindow.cpp
 
-product.o: ../../product.cpp ../../product.h
+pipemanager.o: ../../pipemanager.cpp ../../pipemanager.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o pipemanager.o ../../pipemanager.cpp
+
+product.o: ../../product.cpp ../../product.h \
+		../../component.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o product.o ../../product.cpp
+
+productioncontroller.o: ../../productioncontroller.cpp ../../productioncontroller.h \
+		../../station.h \
+		../../buffer.h \
+		../../component.h \
+		../../product.h \
+		../../pipemanager.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o productioncontroller.o ../../productioncontroller.cpp
+
+producttracker.o: ../../producttracker.cpp ../../producttracker.h \
+		../../product.h \
+		../../component.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o producttracker.o ../../producttracker.cpp
+
+productwidget.o: ../../productwidget.cpp ../../productwidget.h \
+		../../product.h \
+		../../component.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o productwidget.o ../../productwidget.cpp
 
 station.o: ../../station.cpp ../../station.h \
 		../../buffer.h \
@@ -448,14 +667,50 @@ station.o: ../../station.cpp ../../station.h \
 		../../product.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o station.o ../../station.cpp
 
+threadmanager.o: ../../threadmanager.cpp ../../threadmanager.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o threadmanager.o ../../threadmanager.cpp
+
+moc_animationmanager.o: moc_animationmanager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_animationmanager.o moc_animationmanager.cpp
+
+moc_animationscene.o: moc_animationscene.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_animationscene.o moc_animationscene.cpp
+
 moc_buffer.o: moc_buffer.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_buffer.o moc_buffer.cpp
+
+moc_generalcleanthread.o: moc_generalcleanthread.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_generalcleanthread.o moc_generalcleanthread.cpp
+
+moc_generallogsthread.o: moc_generallogsthread.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_generallogsthread.o moc_generallogsthread.cpp
+
+moc_generalstatsthread.o: moc_generalstatsthread.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_generalstatsthread.o moc_generalstatsthread.cpp
+
+moc_logger.o: moc_logger.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_logger.o moc_logger.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
 
+moc_pipemanager.o: moc_pipemanager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_pipemanager.o moc_pipemanager.cpp
+
+moc_productioncontroller.o: moc_productioncontroller.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_productioncontroller.o moc_productioncontroller.cpp
+
+moc_producttracker.o: moc_producttracker.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_producttracker.o moc_producttracker.cpp
+
+moc_productwidget.o: moc_productwidget.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_productwidget.o moc_productwidget.cpp
+
 moc_station.o: moc_station.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_station.o moc_station.cpp
+
+moc_threadmanager.o: moc_threadmanager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_threadmanager.o moc_threadmanager.cpp
 
 ####### Install
 
